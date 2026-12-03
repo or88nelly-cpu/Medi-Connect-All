@@ -19,18 +19,11 @@ class AdminAddSlotPage extends StatefulWidget {
 
 class _AdminAddSlotPageState extends State<AdminAddSlotPage> {
   // Config state bubbled up for final submit
-  String _date = "20 May 2025";
   String _session = "Morning";
   String _start = "09:00 AM";
   String _end = "01:00 PM";
   String _duration = "10 Minutes";
-  String _gap = "0 Minutes";
-  int _count = 24;
-
-  String _type = "Regular Slot";
   String _status = "Available";
-  bool _isRecurring = false;
-  String _note = "";
 
   void _onCreateSlots() {
     final int minutes = _duration.contains("10")
@@ -46,7 +39,6 @@ class _AdminAddSlotPageState extends State<AdminAddSlotPage> {
       final startParts = _start.split(" ");
       final startHm = startParts[0].split(":");
       int h = int.parse(startHm[0]);
-      int m = int.parse(startHm[1]);
       if (startParts[1].toUpperCase() == "PM" && h != 12) h += 12;
       if (startParts[1].toUpperCase() == "AM" && h == 12) h = 0;
       startHour = h;
@@ -56,7 +48,6 @@ class _AdminAddSlotPageState extends State<AdminAddSlotPage> {
       final endParts = _end.split(" ");
       final endHm = endParts[0].split(":");
       int h = int.parse(endHm[0]);
-      int m = int.parse(endHm[1]);
       if (endParts[1].toUpperCase() == "PM" && h != 12) h += 12;
       if (endParts[1].toUpperCase() == "AM" && h == 12) h = 0;
       endHour = h;
@@ -152,22 +143,17 @@ class _AdminAddSlotPageState extends State<AdminAddSlotPage> {
                       SlotInformationCard(
                         onConfigChanged:
                             (date, session, start, end, duration, gap, count) {
-                              _date = date;
                               _session = session;
                               _start = start;
                               _end = end;
                               _duration = duration;
-                              _gap = gap;
-                              _count = count;
                             },
                       ),
                       SizedBox(height: 12.h),
 
                       // Slot Type configuration
                       SlotTypeCard(
-                        onTypeChanged: (type) {
-                          _type = type;
-                        },
+                        onTypeChanged: (type) {},
                       ),
                       SizedBox(height: 12.h),
 
@@ -181,10 +167,7 @@ class _AdminAddSlotPageState extends State<AdminAddSlotPage> {
 
                       // Additional Options configurations
                       AdditionalOptionsCard(
-                        onOptionsChanged: (isRecurring, note) {
-                          _isRecurring = isRecurring;
-                          _note = note;
-                        },
+                        onOptionsChanged: (isRecurring, note) {},
                       ),
                       SizedBox(height: 24.h),
                     ],

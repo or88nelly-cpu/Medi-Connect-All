@@ -114,17 +114,17 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
 
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) async {
+        // Capture the router before the async gap to avoid using
+        // a stale BuildContext after awaiting.
+        final router = GoRouter.of(context);
         // Wait to show the beautiful premium animations before navigating.
         await Future.delayed(Duration(milliseconds: 2800));
+        if (!mounted) return;
         if (state is Authenticated) {
           final role = state.user.role.value.toLowerCase();
-          if (mounted) {
-            context.go('/$role/dashboard');
-          }
+          router.go('/$role/dashboard');
         } else if (state is Unauthenticated) {
-          if (mounted) {
-            context.go(RouteNames.onboarding);
-          }
+          router.go(RouteNames.onboarding);
         }
       },
       child: Scaffold(

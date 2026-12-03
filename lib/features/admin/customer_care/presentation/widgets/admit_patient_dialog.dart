@@ -125,7 +125,7 @@ class _AdmitPatientDialogState extends State<AdmitPatientDialog> {
                             return Center(child: LinearProgressIndicator());
                           } else if (state is PatientLoaded) {
                             final patients = state.patients
-                                .where((p) => p.role == 'patient')
+                                .where((p) => p.role == UserRole.patient)
                                 .toList();
 
                             return Autocomplete<UserModel>(
@@ -361,7 +361,7 @@ class _AdmitPatientDialogState extends State<AdmitPatientDialog> {
                           List<UserModel> doctors = [];
                           if (state is DoctorStaffLoaded) {
                             doctors = state.doctors
-                                .where((u) => u.role == 'doctor')
+                                .where((u) => u.role == UserRole.doctor)
                                 .toList();
                           }
 

@@ -54,6 +54,7 @@ Thumbs.db
 .env.local
 .env.*
 **/assets/.env
+sentry.properties
 
 # Supabase Local Development
 .supabase/

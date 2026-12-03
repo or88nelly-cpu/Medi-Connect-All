@@ -57,7 +57,7 @@ dependencies:
   easy_localization: ^3.0.8
   
 
-  uuid: any
+  uuid: ^4.6.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

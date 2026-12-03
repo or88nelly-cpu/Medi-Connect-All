@@ -77,7 +77,7 @@ class StaffCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      stf.fullName ?? '',
+                      stf.fullName,
                       style: AppTextStyles.bodyMedium.copyWith(
                         fontWeight: FontWeight.bold,
                         color: textColor,
@@ -97,7 +97,7 @@ class StaffCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(4.r),
                           ),
                           child: Text(
-                            stf.role.value ?? 'Support Staff',
+                            stf.role.value,
                             style: TextStyle(
                               color: AppColors.secondary,
                               fontSize: 10.sp,

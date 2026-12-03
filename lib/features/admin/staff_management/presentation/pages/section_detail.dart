@@ -85,25 +85,6 @@ class _SectionDetailState extends State<SectionDetail>
     super.dispose();
   }
 
-  void _confirmDelete(BuildContext context, UserModel user) {
-    showDialog(
-      context: context,
-      builder: (ctx) => ConfirmationDialog(
-        title: "Delete Profile",
-        message:
-            "Are you sure you want to delete ${user.fullName}? This action cannot be undone.",
-        onConfirm: () {
-          context.read<DoctorStaffBloc>().add(
-            DeleteDoctorStaffMember(
-              userId: user.id,
-              departmentName: widget.section.name,
-            ),
-          );
-        },
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;

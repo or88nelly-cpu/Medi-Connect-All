@@ -103,7 +103,7 @@ class _EditDoctorProfileViewState extends State<EditDoctorProfileView> {
     _selectedConsultationModes = ["Video", "In-Person"];
     _aboutController = TextEditingController(
       text:
-          "Dr. ${widget.user.fullName ?? ''} is a dedicated medical specialist with over a decade of clinical excellence.",
+          "Dr. ${widget.user.fullName} is a dedicated medical specialist with over a decade of clinical excellence.",
     );
   }
 

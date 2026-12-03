@@ -247,9 +247,7 @@ class BookingWizardCubit extends Cubit<BookingWizardState> {
     try {
       final dateStr = state.selectedDate.toIso8601String().split('T').first;
       final doctorName =
-          state.selectedDoctor!.fullName ??
-          '${state.selectedDoctor!.firstName} ${state.selectedDoctor!.lastName}'
-              .trim();
+          state.selectedDoctor!.fullName;
 
       final res = await Supabase.instance.client
           .from('appointments')

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:medi_connect/core/constants/app_enum.dart';
 import 'package:medi_connect/core/widgets/ads/google_ad_banner.dart';
 import 'package:medi_connect/core/widgets/appbar/common_app_bar.dart';
 import 'package:medi_connect/core/widgets/scaffold/background_wrapper.dart';
@@ -31,7 +32,8 @@ class CustomScaffold extends StatelessWidget {
         child: BlocBuilder<AuthBloc, AuthState>(
           builder: (context, authState) {
             final showAd =
-                authState is Authenticated && authState.user.role != 'admin';
+                authState is Authenticated &&
+                authState.user.role != UserRole.admin;
 
             return Scaffold(
               backgroundColor: Colors.transparent,

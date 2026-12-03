@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:medi_connect/core/theme/app_colors.dart';
@@ -27,6 +29,7 @@ class AdminModuleCard extends StatefulWidget {
 class _AdminModuleCardState extends State<AdminModuleCard>
     with SingleTickerProviderStateMixin {
   bool _hovered = false;
+  Timer? _entranceTimer;
   late final AnimationController _ctrl;
   late final Animation<double> _fade;
   late final Animation<Offset> _slide;
@@ -43,13 +46,14 @@ class _AdminModuleCardState extends State<AdminModuleCard>
       begin: Offset(0, 0.12),
       end: Offset.zero,
     ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOutCubic));
-    Future.delayed(widget.entranceDelay, () {
+    _entranceTimer = Timer(widget.entranceDelay, () {
       if (mounted) _ctrl.forward();
     });
   }
 
   @override
   void dispose() {
+    _entranceTimer?.cancel();
     _ctrl.dispose();
     super.dispose();
   }

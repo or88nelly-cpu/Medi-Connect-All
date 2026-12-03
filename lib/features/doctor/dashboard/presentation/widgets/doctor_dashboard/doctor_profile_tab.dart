@@ -30,8 +30,7 @@ class DoctorProfileTab extends StatelessWidget {
         if (state is Authenticated) {
           final user = state.user;
           name =
-              user.fullName ??
-              "${user.firstName ?? ''} ${user.lastName ?? ''}".trim();
+              user.fullName;
           email = user.email ?? "";
           phone = user.phone;
           specialty = "";

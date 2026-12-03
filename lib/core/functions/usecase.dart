@@ -7,11 +7,11 @@ import 'package:medi_connect/core/models/failure.dart';
 /// Base interface for all business logic Use Cases in the Domain layer.
 /// Forces consistent input (Params) and output (Either Failure or Success Type).
 
-abstract class UseCase<Type, Params> {
+abstract class UseCase<Out, Params> {
   UseCase();
 
   /// Executes the core business logic of the use case.
-  Future<Either<Failure, Type>> call(Params params);
+  Future<Either<Failure, Out>> call(Params params);
 }
 
 /// Fallback params when a usecase does not require arguments.

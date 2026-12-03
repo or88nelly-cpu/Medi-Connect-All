@@ -15,9 +15,10 @@ extension UserRoleExtension on UserRole {
     }
   }
 
-  /// Parse String to enum
+  /// Parse String to enum.
+  /// Unknown or missing values fail closed to the least-privileged role.
   static UserRole fromString(String? value) {
-    switch (value?.toLowerCase()) {
+    switch (value?.toLowerCase().trim()) {
       case 'patient':
         return UserRole.patient;
       case 'admin':
@@ -27,7 +28,7 @@ extension UserRoleExtension on UserRole {
       case 'staff':
         return UserRole.staff;
       default:
-        return UserRole.staff;
+        return UserRole.patient;
     }
   }
 }

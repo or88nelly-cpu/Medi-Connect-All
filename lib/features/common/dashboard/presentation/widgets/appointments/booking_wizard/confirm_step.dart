@@ -33,13 +33,9 @@ class ConfirmStep extends StatelessWidget {
       'EEEE, dd MMM yyyy',
     ).format(state.selectedDate);
     final patientName =
-        state.selectedPatient!.fullName ??
-        '${state.selectedPatient!.firstName} ${state.selectedPatient!.lastName}'
-            .trim();
+        state.selectedPatient!.fullName;
     final doctorName =
-        state.selectedDoctor!.fullName ??
-        '${state.selectedDoctor!.firstName} ${state.selectedDoctor!.lastName}'
-            .trim();
+        state.selectedDoctor!.fullName;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

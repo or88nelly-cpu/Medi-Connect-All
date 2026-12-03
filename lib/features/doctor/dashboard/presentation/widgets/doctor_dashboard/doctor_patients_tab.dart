@@ -137,9 +137,7 @@ class DoctorPatientsTab extends StatelessWidget {
                             itemBuilder: (context, idx) {
                               final p = myPatients[idx];
                               final displayName =
-                                  p.fullName ??
-                                  "${p.firstName ?? ''} ${p.lastName ?? ''}"
-                                      .trim();
+                                  p.fullName;
                               final gender = p.gender ?? "Not Specified";
                               final age =
                                   AppDateUtils.calculateAge(p.dob) ?? "N/A";

@@ -91,9 +91,7 @@ class SlotStep extends StatelessWidget {
     }
 
     final doctorName =
-        state.selectedDoctor!.fullName ??
-        '${state.selectedDoctor!.firstName} ${state.selectedDoctor!.lastName}'
-            .trim();
+        state.selectedDoctor!.fullName;
     final cleanName = doctorName
         .replaceAll(RegExp(r'^(dr\.|dr|Dr\.|Dr)\s+', caseSensitive: false), '')
         .trim();

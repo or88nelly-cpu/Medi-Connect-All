@@ -91,13 +91,9 @@ class _CreateAppointmentWizardBottomSheetState
 
     final dateStr = state.selectedDate.toIso8601String().split('T').first;
     final patientName =
-        state.selectedPatient!.fullName ??
-        '${state.selectedPatient!.firstName} ${state.selectedPatient!.lastName}'
-            .trim();
+        state.selectedPatient!.fullName;
     final doctorName =
-        state.selectedDoctor!.fullName ??
-        '${state.selectedDoctor!.firstName} ${state.selectedDoctor!.lastName}'
-            .trim();
+        state.selectedDoctor!.fullName;
 
     final cleanName = doctorName
         .replaceAll(RegExp(r'^(dr\.|dr|Dr\.|Dr)\s+', caseSensitive: false), '')

@@ -155,14 +155,13 @@ class _DoctorProfileAdminViewState extends State<DoctorProfileAdminView> {
                     DoctorInfoCard(
                       user: widget.user,
                       onEdit: () async {
+                        final bloc = context.read<DoctorStaffBloc>();
                         final res = await context.push(
                           '/admin/doctor-staff/edit',
                           extra: widget.user,
                         );
-                        if (res == true && context.mounted) {
-                          context.read<DoctorStaffBloc>().add(
-                            LoadDoctorStaff('All'),
-                          );
+                        if (res == true && mounted) {
+                          bloc.add(LoadDoctorStaff('All'));
                         }
                       },
                     ),
@@ -211,12 +210,13 @@ class _DoctorProfileAdminViewState extends State<DoctorProfileAdminView> {
           DoctorInfoCard(
             user: widget.user,
             onEdit: () async {
+              final bloc = context.read<DoctorStaffBloc>();
               final res = await context.push(
                 '/admin/doctor-staff/edit',
                 extra: widget.user,
               );
-              if (res == true && context.mounted) {
-                context.read<DoctorStaffBloc>().add(LoadDoctorStaff('All'));
+              if (res == true && mounted) {
+                bloc.add(LoadDoctorStaff('All'));
               }
             },
           ),

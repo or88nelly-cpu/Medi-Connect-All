@@ -1,16 +1,14 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_it/get_it.dart';
 import 'package:medi_connect/core/constants/app_enum.dart';
 import 'package:medi_connect/core/network/supabase_service.dart';
-import 'package:medi_connect/core/services/secure_storage_service.dart';
 import 'package:medi_connect/core/theme/app_colors.dart';
 import 'package:medi_connect/core/theme/app_text_styles.dart';
 import 'package:medi_connect/features/admin/patient_management/presentation/bloc/patient_bloc.dart';
 import 'package:medi_connect/features/authentication/presentation/bloc/auth_bloc.dart';
-import 'package:medi_connect/features/common/dashboard/data/models/pharmacy_item_model.dart';
+import 'package:medi_connect/features/common/dashboard/data/services/emr_submission_service.dart';
 import 'package:medi_connect/features/common/dashboard/domain/entities/appointment_entity.dart';
 import 'package:medi_connect/features/common/dashboard/presentation/bloc/admin/admin_appointments_bloc.dart';
 import 'package:medi_connect/features/common/dashboard/presentation/bloc/admin/admin_billing_bloc.dart';
@@ -153,10 +151,7 @@ class _ConsultationCompleteSheetState extends State<ConsultationCompleteSheet> {
         .toList();
   }
 
-  Future<void> _submitEMR(
-    BuildContext context,
-    CompleteConsultationCubit cubit,
-  ) async {
+  Future<void> _submitEMR(CompleteConsultationCubit cubit) async {
     final apt = widget.appointment;
     final state = cubit.state;
     final medicines = _getMedicineList(state.medicines);
@@ -228,74 +223,31 @@ class _ConsultationCompleteSheetState extends State<ConsultationCompleteSheet> {
       'recorded_at': recordedAtStr,
     };
 
-    bool savedToSupabase = false;
-    try {
-      final supabase = GetIt.I<SupabaseService>().client;
-      await supabase.from('emr_records').insert(emrRecordData);
-      savedToSupabase = true;
+    // Capture bloc access before the async gap (avoids stale BuildContext).
+    final pharmacyBloc = context.read<AdminPharmacyBloc>();
+    final emrService = GetIt.I<EmrSubmissionService>();
 
-      // Deduct stock
-      final pharmacyState = context.read<AdminPharmacyBloc>().state;
+    final savedToSupabase = await emrService.submitEmrRecord(emrRecordData);
+
+    // Deduct pharmacy stock only when the record synced remotely.
+    if (savedToSupabase) {
+      final pharmacyState = pharmacyBloc.state;
       if (pharmacyState is AdminPharmacyLoaded) {
-        final pharmacyItems = pharmacyState.items;
-        for (final med in medicines) {
-          final name = med['name']!.toLowerCase();
-          final match = pharmacyItems.firstWhere(
-            (item) => item.name.toLowerCase() == name,
-            orElse: () => PharmacyItemModel(
-              id: '',
-              name: '',
-              stock: 0,
-              category: '',
-              status: '',
-            ),
+        final deductions = emrService.computeStockDeductions(
+          medicines,
+          pharmacyState.items,
+        );
+        for (final deduction in deductions) {
+          pharmacyBloc.add(
+            UpdatePharmacyItemStock(deduction.pharmacyItemId, deduction.newStock),
           );
-          if (match.id.isNotEmpty && match.stock > 0) {
-            final days = int.tryParse(med['days'] ?? '7') ?? 7;
-            final freqStr = med['frequency'] ?? '';
-            double dailyCount = 0.0;
-            if (freqStr.contains('-')) {
-              final parts = freqStr.split('-');
-              double sum = 0.0;
-              for (final part in parts) {
-                sum += double.tryParse(part.trim()) ?? 0.0;
-              }
-              dailyCount = sum;
-            } else {
-              dailyCount = double.tryParse(freqStr) ?? 1.0;
-            }
-            final int stripsToDeduct = (dailyCount * days / 10.0).ceil().clamp(
-              1,
-              999,
-            );
-            final newStock = (match.stock - stripsToDeduct).clamp(0, 999999);
-            context.read<AdminPharmacyBloc>().add(
-              UpdatePharmacyItemStock(match.id, newStock),
-            );
-          }
         }
       }
-    } catch (e) {
-      debugPrint("Supabase EMR insert or stock reduction failed: $e");
-    }
-
-    try {
-      final storage = GetIt.I<SecureStorageService>();
-      final localDataStr = await storage.read('emr_records');
-      List<dynamic> list = [];
-      if (localDataStr != null) {
-        list = jsonDecode(localDataStr);
-      }
-      final localRecord = Map<String, dynamic>.from(emrRecordData);
-      localRecord['id'] ??= DateTime.now().millisecondsSinceEpoch.toString();
-      list.add(localRecord);
-      await storage.write('emr_records', jsonEncode(list));
-    } catch (e) {
-      debugPrint("Local EMR storage write failed: $e");
     }
 
     cubit.submitEMRSuccess();
 
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -582,7 +534,7 @@ class _ConsultationCompleteSheetState extends State<ConsultationCompleteSheet> {
                               prescriptionNotesCtrl: _prescriptionNotesCtrl,
                               onConfirmPayment: () =>
                                   _confirmPayment(context, cubit),
-                              onSubmitEMR: () => _submitEMR(context, cubit),
+                              onSubmitEMR: () => _submitEMR(cubit),
                             ),
                           SizedBox(height: 24.h),
                         ],

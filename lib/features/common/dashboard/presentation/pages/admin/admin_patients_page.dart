@@ -1449,7 +1449,7 @@ class _AdminPatientsPageState extends State<AdminPatientsPage> {
                                             p,
                                           ) {
                                             final matchesSearch =
-                                                (p.fullName ?? '')
+                                                p.fullName
                                                     .toLowerCase()
                                                     .contains(
                                                       searchQuery.toLowerCase(),
@@ -1474,13 +1474,13 @@ class _AdminPatientsPageState extends State<AdminPatientsPage> {
                                           // 2. Sort
                                           if (sortBy == 'Name (A-Z)') {
                                             filtered.sort(
-                                              (a, b) => (a.fullName ?? '')
-                                                  .compareTo(b.fullName ?? ''),
+                                              (a, b) => a.fullName
+                                                  .compareTo(b.fullName),
                                             );
                                           } else if (sortBy == 'Name (Z-A)') {
                                             filtered.sort(
-                                              (a, b) => (b.fullName ?? '')
-                                                  .compareTo(a.fullName ?? ''),
+                                              (a, b) => b.fullName
+                                                  .compareTo(a.fullName),
                                             );
                                           }
 

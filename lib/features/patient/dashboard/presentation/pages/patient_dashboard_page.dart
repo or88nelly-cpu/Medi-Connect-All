@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medi_connect/core/routes/route_names.dart';
-import 'package:medi_connect/core/widgets/custom_scaffold.dart';
+import 'package:medi_connect/core/widgets/scaffold/custom_scaffold.dart';
 import 'package:medi_connect/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:medi_connect/features/common/dashboard/presentation/bloc/common/dashboard_tab_cubit.dart';
 import 'package:medi_connect/features/common/dashboard/presentation/widgets/navigation/patient_bottom_nav_bar.dart';

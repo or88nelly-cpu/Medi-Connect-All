@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:medi_connect/core/constants/app_enum.dart';
 import 'package:medi_connect/core/constants/app_strings.dart';
 import 'package:medi_connect/core/theme/app_colors.dart';
 import 'package:medi_connect/core/theme/app_text_styles.dart';
@@ -43,7 +44,8 @@ class SectionListPage extends StatelessWidget {
       child: BlocBuilder<AuthBloc, AuthState>(
         builder: (context, authState) {
           final isAdmin =
-              authState is Authenticated && authState.user.role == 'admin';
+              authState is Authenticated &&
+              authState.user.role == UserRole.admin;
           return _SectionListContent(isAdmin: isAdmin);
         },
       ),

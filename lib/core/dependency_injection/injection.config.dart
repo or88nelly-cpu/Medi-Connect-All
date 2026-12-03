@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:supabase_flutter/supabase_flutter.dart' as _i454;
@@ -335,6 +336,8 @@ import '../../features/common/dashboard/data/repository/admin_operations_reposit
     as _i135;
 import '../../features/common/dashboard/data/repository/analytics_repository_impl.dart'
     as _i1072;
+import '../../features/common/dashboard/data/services/emr_submission_service.dart'
+    as _i960;
 import '../../features/common/dashboard/domain/repositories/admin_operations_repository.dart'
     as _i20;
 import '../../features/common/dashboard/domain/repositories/analytics_repository.dart'
@@ -611,6 +614,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i355.GetAdminDashboardModulesUseCase>(
       () => _i355.GetAdminDashboardModulesUseCase(
         gh<_i468.AdminHomeRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i960.EmrSubmissionService>(
+      () => _i960.EmrSubmissionService(
+        gh<_i658.SupabaseService>(),
+        gh<_i535.SecureStorageService>(),
       ),
     );
     gh.lazySingleton<_i356.PatientRemoteDataSource>(

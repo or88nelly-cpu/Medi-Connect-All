@@ -45,7 +45,7 @@ class AppStrings {
   static String get consultations => "consultations".tr();
   static String get medicalRecords => "medicalRecords".tr();
   static String get dietPlans => "dietPlans".tr();
-  static String get exercise_plans => "exercise_plans".tr();
+  static String get exercisePlans => "exercise_plans".tr();
   static String get notifications => "notifications".tr();
   static String get profile => "profile".tr();
   static String get payments => "payments".tr();

@@ -76,16 +76,13 @@ class _DepartmentDetailState extends State<DepartmentDetail> {
       customAppbar: CommonAppBar(title: widget.department.name),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
+          final bloc = context.read<DoctorStaffBloc>();
           final res = await context.push(
             '/admin/doctor-staff/create',
             extra: {'role': 'staff', 'department': widget.department.name},
           );
-          if (res == true) {
-            if (mounted) {
-              context.read<DoctorStaffBloc>().add(
-                LoadDoctorStaff(widget.department.name),
-              );
-            }
+          if (res == true && mounted) {
+            bloc.add(LoadDoctorStaff(widget.department.name));
           }
         },
         icon: Icon(Icons.add, color: Colors.white),
@@ -281,18 +278,18 @@ class _DepartmentDetailState extends State<DepartmentDetail> {
                                     color: AppColors.warning,
                                   ),
                                   onPressed: () async {
+                                    final bloc =
+                                        context.read<DoctorStaffBloc>();
                                     final res = await context.push(
                                       '/admin/doctor-staff/edit',
                                       extra: stf,
                                     );
-                                    if (res == true) {
-                                      if (mounted) {
-                                        context.read<DoctorStaffBloc>().add(
-                                          LoadDoctorStaff(
-                                            widget.department.name,
-                                          ),
-                                        );
-                                      }
+                                    if (res == true && mounted) {
+                                      bloc.add(
+                                        LoadDoctorStaff(
+                                          widget.department.name,
+                                        ),
+                                      );
                                     }
                                   },
                                 ),

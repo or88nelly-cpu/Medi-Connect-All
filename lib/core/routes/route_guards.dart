@@ -46,40 +46,36 @@ class RouteGuards {
     }
 
     // User is authenticated.
-    // Fetch profile completion status and role from secure storage
-
+    // Fetch the cached role from secure storage and normalize it.
     final cachedRole = await _secureStorageService.read('user_role');
 
-    final userRole = cachedRole ?? UserRole.patient.value;
+    // Normalize to the enum so casing differences cannot cause redirect loops.
+    final userRole = UserRoleExtension.fromString(cachedRole ?? 'patient');
 
-    // If profile is incomplete, redirect to profile completion flow
-
-    // If profile is complete but user is trying to access auth route or profile completion, redirect to dashboard
-
-    // Check role boundaries
-    if (currentPath.startsWith('/patient') && userRole != 'Patient') {
+    // Check role boundaries using the enum.
+    if (currentPath.startsWith('/patient') && userRole != UserRole.patient) {
       AppLogger.warning(
-        "Role mismatch. User with role '$userRole' tried to access patient path. Redirecting.",
+        "Role mismatch. User with role '${userRole.value}' tried to access patient path. Redirecting.",
       );
-      return _getDashboardRouteForRole(userRole);
+      return _getDashboardRouteForRole(userRole.value);
     }
-    if (currentPath.startsWith('/doctor') && userRole != 'Doctor') {
+    if (currentPath.startsWith('/doctor') && userRole != UserRole.doctor) {
       AppLogger.warning(
-        "Role mismatch. User with role '$userRole' tried to access doctor path. Redirecting.",
+        "Role mismatch. User with role '${userRole.value}' tried to access doctor path. Redirecting.",
       );
-      return _getDashboardRouteForRole(userRole);
+      return _getDashboardRouteForRole(userRole.value);
     }
-    if (currentPath.startsWith('/staff') && userRole != 'Staff') {
+    if (currentPath.startsWith('/staff') && userRole != UserRole.staff) {
       AppLogger.warning(
-        "Role mismatch. User with role '$userRole' tried to access staff path. Redirecting.",
+        "Role mismatch. User with role '${userRole.value}' tried to access staff path. Redirecting.",
       );
-      return _getDashboardRouteForRole(userRole);
+      return _getDashboardRouteForRole(userRole.value);
     }
-    if (currentPath.startsWith('/admin') && userRole != 'Admin') {
+    if (currentPath.startsWith('/admin') && userRole != UserRole.admin) {
       AppLogger.warning(
-        "Role mismatch. User with role '$userRole' tried to access admin path. Redirecting.",
+        "Role mismatch. User with role '${userRole.value}' tried to access admin path. Redirecting.",
       );
-      return _getDashboardRouteForRole(userRole);
+      return _getDashboardRouteForRole(userRole.value);
     }
 
     // Route is safe

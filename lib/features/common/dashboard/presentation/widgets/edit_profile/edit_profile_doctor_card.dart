@@ -91,7 +91,7 @@ class _EditProfileDoctorCardState extends State<EditProfileDoctorCard> {
                   children: [
                     Expanded(
                       child: Text(
-                        widget.user.fullName ?? "Doctor Name",
+                        widget.user.fullName,
                         style: TextStyle(
                           color: textColor,
                           fontWeight: FontWeight.bold,
