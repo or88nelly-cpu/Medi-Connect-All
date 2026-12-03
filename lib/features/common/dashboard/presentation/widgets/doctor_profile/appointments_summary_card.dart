@@ -44,9 +44,6 @@ class _AppointmentsSummaryCardState extends State<AppointmentsSummaryCard> {
       {"status": "Pending"},
     ]);
 
-    final completedCount = consultations
-        .where((c) => c['status'] == 'Completed')
-        .length;
     final pendingCount = consultations
         .where((c) => c['status'] == 'Pending' || c['status'] == 'Booked')
         .length;

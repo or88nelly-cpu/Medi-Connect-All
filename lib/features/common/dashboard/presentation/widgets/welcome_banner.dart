@@ -112,8 +112,6 @@ class WelcomeBanner extends StatelessWidget {
           gender = user.gender;
         }
 
-        final initials = name.isNotEmpty ? name[0].toUpperCase() : "A";
-
         if (profileImage == null && gender != null) {
           profileImage = gender == "Male"
               ? AppAssets.maleAdminAvatarPng

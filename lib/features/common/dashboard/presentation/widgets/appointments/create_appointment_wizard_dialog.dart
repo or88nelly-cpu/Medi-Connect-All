@@ -49,37 +49,6 @@ class _CreateAppointmentWizardBottomSheetState
     super.dispose();
   }
 
-  List<Map<String, dynamic>> _generateDefaultSlots(
-    String session,
-    String durationStr,
-  ) {
-    final int minutes = durationStr.contains("10")
-        ? 10
-        : durationStr.contains("15")
-        ? 15
-        : 30;
-
-    final List<Map<String, dynamic>> list = [];
-    int startHour = session == "morning" ? 9 : 14;
-    int endHour = session == "morning" ? 13 : 18;
-
-    int currentMin = startHour * 60;
-    int endMin = endHour * 60;
-
-    while (currentMin < endMin) {
-      final hour = currentMin ~/ 60;
-      final min = currentMin % 60;
-      final displayHour = hour > 12 ? hour - 12 : (hour == 0 ? 12 : hour);
-      final amPm = hour >= 12 ? "PM" : "AM";
-      final timeStr =
-          "${displayHour.toString().padLeft(2, '0')}:${min.toString().padLeft(2, '0')} $amPm";
-
-      list.add({"time": timeStr, "status": "Available"});
-      currentMin += minutes;
-    }
-    return list;
-  }
-
   void _submitAppointment(BookingWizardCubit cubit) {
     final state = cubit.state;
     if (state.selectedPatient == null ||

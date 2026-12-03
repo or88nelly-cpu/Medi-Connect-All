@@ -128,19 +128,11 @@ class _EditDoctorProfileViewState extends State<EditDoctorProfileView> {
 
   void _saveChanges() {
     if (_formKey.currentState!.validate()) {
-      // Build address string
-      final fullAddress =
-          "${_address1Controller.text}, ${_address2Controller.text}, ${_cityController.text}, $_selectedState, ${_pincodeController.text}";
-
       // Build metadata
       final updatedMetadata = Map<String, dynamic>.from({});
       updatedMetadata['languages'] = _languages;
       updatedMetadata['consultation_modes'] = _selectedConsultationModes;
       updatedMetadata['about'] = _aboutController.text;
-
-      final formattedPhone = _phoneController.text.startsWith("+91")
-          ? _phoneController.text
-          : "+91 ${_phoneController.text}";
     }
   }
 

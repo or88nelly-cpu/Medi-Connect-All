@@ -36,7 +36,6 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
   late Animation<double> _bgScale;
   late Animation<double> _logoFade;
   late Animation<double> _logoScale;
-  late Animation<double> _overlaysFade;
   late Animation<double> _bottomFade;
 
   @override

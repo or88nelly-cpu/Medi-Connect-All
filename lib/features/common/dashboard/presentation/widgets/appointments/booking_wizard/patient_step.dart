@@ -1,6 +1,4 @@
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
-
 class PatientStep extends StatelessWidget {
   final GlobalKey<FormState> patientFormKey;
   final TextEditingController firstNameController;
